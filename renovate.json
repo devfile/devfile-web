@@ -1,19 +1,44 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests",
-    ":gitSignOff"
-  ],
-  "timezone": "America/Toronto",
-  "enabledManagers": ["tekton"],
+  "extends": ["local>devfile/.github:renovate-config"],
+  "enabledManagers": ["tekton", "dockerfile", "github-actions"],
   "packageRules": [
     {
       "description": "Schedule Konflux tekton task updates Saturdays after 5 AM",
       "matchManagers": ["tekton"],
       "schedule": ["* 5-23 * * 6"]
+    },
+    {
+      "description": "Enable automerge Konflux tekton task updates",
+      "matchManagers": ["tekton"],
+      "automerge": true
+    },
+    {
+      "description": "Tekton (Konflux) dependencies group",
+      "matchManagers": ["tekton"],
+      "groupName": "tekton (konflux) dependencies",
+      "groupSlug": "tekton-deps",
+      "commitMessageTopic": "Konflux Task {{depName}}"
+    },
+    {
+      "description": "Dockerfile dependencies group",
+      "matchManagers": ["dockerfile"],
+      "groupName": "dockerfile dependencies",
+      "groupSlug": "dockerfile-deps",
+      "commitMessageTopic": "Dockerfile {{depName}}"
+    },
+    {
+      "description": "GitHub Actions dependencies group",
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions dependencies",
+      "groupSlug": "github-actions-deps",
+      "commitMessageTopic": "GitHub Action {{depName}}"
+    },
+    {
+      "description": "Disable major version updates for Dockerfiles",
+      "matchManagers": ["dockerfile"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     }
-  ],
-  "prHourlyLimit": 20,
-  "prConcurrentLimit": 10
+  ]
 }
