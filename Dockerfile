@@ -13,7 +13,7 @@
 # limitations under the License.
 
 # Install dependencies only when needed
-FROM registry.access.redhat.com/ubi9/nodejs-22-minimal@sha256:ff6a2fec646bbc42f67a48753206fd5dd785aab3e6ab2f611afaba2514f1d39d AS deps
+FROM registry.access.redhat.com/ubi9/nodejs-22-minimal@sha256:3e217273d6b7233367050523e5ef41c418ccd887c7d9fe4d5e521eac6e8df941 AS deps
 USER root
 
 # Install corepack & node-gyp dependency
@@ -57,7 +57,7 @@ RUN \
   fi
 
 # Rebuild the source code only when needed
-FROM registry.access.redhat.com/ubi9/nodejs-22-minimal@sha256:ff6a2fec646bbc42f67a48753206fd5dd785aab3e6ab2f611afaba2514f1d39d AS builder
+FROM registry.access.redhat.com/ubi9/nodejs-22-minimal@sha256:3e217273d6b7233367050523e5ef41c418ccd887c7d9fe4d5e521eac6e8df941 AS builder
 USER root
 
 # Install corepack
@@ -89,7 +89,7 @@ ENV NEXT_TELEMETRY_DISABLED 1
 RUN yarn nx build ${PROJECT_NAME} --skip-nx-cache
 
 # Production image, copy all the files and run next
-FROM registry.access.redhat.com/ubi9/nodejs-22-minimal@sha256:ff6a2fec646bbc42f67a48753206fd5dd785aab3e6ab2f611afaba2514f1d39d AS runner
+FROM registry.access.redhat.com/ubi9/nodejs-22-minimal@sha256:3e217273d6b7233367050523e5ef41c418ccd887c7d9fe4d5e521eac6e8df941 AS runner
 USER root
 
 # Install shadow-utils to use groupadd and useradd
